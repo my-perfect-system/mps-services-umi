@@ -44,6 +44,13 @@ users and the ansible role.
 ```bash
 export PATH="${HOME}/.venvs/umi/bin:${PATH}"
 
+# Templates live in a checkout, not in the installed package. Point -tw at
+# any checkout that holds templates/ — your development tree (this repo) or
+# the clone the ansible role / bootstrap.sh create — or cd into it:
+export UMI_REPO=/path/to/mps-services-umi          # e.g. ~/repo/github/my-perfect-system/mps-services-umi
+cd "${UMI_REPO}"
+# or: pass -tw "${UMI_REPO}" on every call below
+
 # Build an ISO with a template + all overlays (see templates/iso/)
 unattend_my_iso -tt mps -to "*" -tp build_all -rv 2
 
@@ -62,13 +69,22 @@ unattend_my_iso -tt mps -tp net_start
 unattend_my_iso -tt mps -tp net_stop
 ```
 
+Without `-tw` the work path is the current directory, unless one of the
+search paths (`/etc/umi`, `/usr/share/umi`, `~/.config/umi`) holds a
+`templates/` folder — a run from any other directory fails with
+`Template folder not valid`.
+
 Or via make (`make build`, `make boot`, `make stop`, `make net-start`, …) —
 see the Makefile. ISO/VM/network work (mounts, dnsmasq, qemu) needs sudo at
 runtime; the tool prompts.
 
-Gotcha: calling `unattend_my_iso` (or `main()`) with **no arguments** injects
-hard-coded debug defaults and runs the `addons` target — it does not print
-help. Pass `-h` for usage.
+Gotcha: calling `unattend_my_iso` with **no arguments** does not print help.
+It injects hard-coded debug defaults (template `mps`, overlay `live`, target
+`addons`, work path `./../..` — meant for a run from inside
+`src/unattend_my_iso/`) and proceeds. From any other directory the relative
+work path points at a folder without templates and every group read fails
+with `Template config is not a valid`. Pass `-h` for usage, and always pass
+`-tt` and `-tw`.
 
 ## Toggles
 
