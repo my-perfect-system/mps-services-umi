@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass, field
 from typing import Any, Optional
 from unattend_my_iso.common.arg_base import ArgumentBase
@@ -21,6 +22,20 @@ from unattend_my_iso.common.const import (
     HOME,
     USER,
 )
+
+
+def ovmf_default(debian: str, fedora: str) -> str:
+    """Return the OVMF image path that exists on this host.
+
+    Debian's ovmf package ships the *_4M(.ms).fd names; Fedora's edk2-ovmf
+    ships /usr/share/OVMF/OVMF_{CODE,VARS}.fd instead. The Debian name wins
+    when present, so Debian hosts keep their behaviour.
+    """
+    if os.path.exists(debian):
+        return debian
+    if os.path.exists(fedora):
+        return fedora
+    return debian
 
 
 @dataclass
@@ -47,10 +62,26 @@ class RunArgs(ArgumentBase):
     vga_type: str = ""
     daemonize: bool = True
     generate_run_script: bool = True
-    uefi_ovmf_vars: str = "/usr/share/OVMF/OVMF_VARS_4M.fd"
-    uefi_ovmf_code: str = "/usr/share/OVMF/OVMF_CODE_4M.fd"
-    uefi_ovmf_vars_ms: str = "/usr/share/OVMF/OVMF_VARS_4M.ms.fd"
-    uefi_ovmf_code_ms: str = "/usr/share/OVMF/OVMF_CODE_4M.ms.fd"
+    uefi_ovmf_vars: str = field(
+        default_factory=lambda: ovmf_default(
+            "/usr/share/OVMF/OVMF_VARS_4M.fd", "/usr/share/OVMF/OVMF_VARS.fd"
+        )
+    )
+    uefi_ovmf_code: str = field(
+        default_factory=lambda: ovmf_default(
+            "/usr/share/OVMF/OVMF_CODE_4M.fd", "/usr/share/OVMF/OVMF_CODE.fd"
+        )
+    )
+    uefi_ovmf_vars_ms: str = field(
+        default_factory=lambda: ovmf_default(
+            "/usr/share/OVMF/OVMF_VARS_4M.ms.fd", "/usr/share/OVMF/OVMF_VARS.fd"
+        )
+    )
+    uefi_ovmf_code_ms: str = field(
+        default_factory=lambda: ovmf_default(
+            "/usr/share/OVMF/OVMF_CODE_4M.ms.fd", "/usr/share/OVMF/OVMF_CODE.fd"
+        )
+    )
     uplink_dev: str = ""
     net_ports: list[list[int]] = field(default_factory=lambda: [[]])
     net_devs: list[list[str]] = field(default_factory=lambda: [["nat"]])
