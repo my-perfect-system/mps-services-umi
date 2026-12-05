@@ -15,8 +15,8 @@ clones this repo and runs `install.sh`.
 
 | Distro | Packages |
 |---|---|
-| Debian | `python3` + venv/pip, `qemu-kvm`, `xorriso`, `mkisofs`, `cpio`, `squashfs-tools`, `isolinux`, `ovmf`, `swtpm`, `wimtools`, `dnsmasq` |
-| Fedora | `python3` + pip, `qemu-kvm`, `xorriso`, `genisoimage` (no mkisofs), `cpio`, `squashfs-tools`, `syslinux`, `edk2-ovmf`, `swtpm`, `wimlib` (no wimtools), `dnsmasq` |
+| Debian | `python3` + venv/pip, `qemu-kvm`, `qemu-utils` (qemu-img), `xorriso`, `mkisofs`, `cpio`, `squashfs-tools`, `isolinux`, `ovmf`, `swtpm`, `wimtools`, `dnsmasq`, `ssh-askpass` |
+| Fedora | `python3` + pip, `qemu-kvm`, `qemu-img`, `xorriso`, `genisoimage`, `cpio`, `squashfs-tools`, `syslinux`, `edk2-ovmf`, `swtpm`, `wimlib-utils` (wimlib-imagex), `dnsmasq`, `openssh-askpass` |
 
 ## Install
 

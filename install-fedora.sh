@@ -22,6 +22,7 @@ fi
 ${SUDO} dnf install -y \
     python3 python3-pip \
     qemu-kvm \
+    qemu-img \
     xorriso \
     genisoimage \
     cpio \
@@ -29,7 +30,7 @@ ${SUDO} dnf install -y \
     syslinux \
     edk2-ovmf \
     swtpm \
-    wimlib \
+    wimlib-utils \
     dnsmasq \
     openssh-askpass
 

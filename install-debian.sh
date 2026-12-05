@@ -22,6 +22,7 @@ ${SUDO} apt-get update -qq
 ${SUDO} apt-get install -y \
     python3 python3-venv python3-pip \
     qemu-kvm \
+    qemu-utils \
     xorriso \
     mkisofs \
     cpio \
