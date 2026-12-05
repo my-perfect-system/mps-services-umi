@@ -1,7 +1,7 @@
 
 [description]
 name = "mpsdev"
-config_version = "0.0.2"
+config_version = "0.1.0"
 
 [run]
 vmname = "mpsdev"

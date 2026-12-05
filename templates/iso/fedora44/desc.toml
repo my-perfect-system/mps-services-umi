@@ -9,7 +9,7 @@ answerfile = ""
 path_postinstall = ""
 file_postinstall = ""
 enabled_overlays = []
-config_version = "0.0.10"
+config_version = "0.1.0"
 
 [run]
 vmname = "fedora44-test"

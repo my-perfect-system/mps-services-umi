@@ -8,7 +8,7 @@ iso_type = "linux"
 answerfile = ""
 path_postinstall = "postinstall"
 file_postinstall = "postinstall.bash"
-config_version = "0.0.10"
+config_version = "0.1.0"
 enabled_overlays = ["cinnamon", "xfce"]
 
 [run]

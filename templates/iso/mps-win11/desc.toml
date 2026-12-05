@@ -9,7 +9,7 @@ iso_type = "windows"
 answerfile = "autounattend.xml"
 path_postinstall = "postinstall"
 file_postinstall = "postinstall.bat"
-config_version = "0.0.10"
+config_version = "0.1.0"
 
 [run]
 vmname = "mps-win11"
