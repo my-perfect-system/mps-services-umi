@@ -1,0 +1,9 @@
+/data/
+/dist/
+/backup/
+/.venv/
+/src/unattend_my_iso.egg-info/
+build/
+__pycache__/
+*.pyc
+**/ssh/id_rsa*

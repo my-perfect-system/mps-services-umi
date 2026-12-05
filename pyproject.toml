@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unattend_my_iso"
+version = "0.1.0"
+description = "UMI Tools — turn stock distro ISOs into fully unattended installs"
+authors = [{ name = "jb", email = "foo@bar.baz" }]
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+[project.scripts]
+unattend_my_iso = "unattend_my_iso.main:main"
+
+[project.urls]
+homepage = "https://github.com/my-perfect-system/mps-services-umi"
+repository = "https://github.com/my-perfect-system/mps-services-umi"
+
+[tool.setuptools.packages.find]
+where = ["src"]

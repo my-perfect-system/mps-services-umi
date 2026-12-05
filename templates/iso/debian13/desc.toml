@@ -1,0 +1,144 @@
+[description]
+name = "debian13"
+virtio_name = ""
+virtio_url = ""
+iso_name = "debian-13.6.0-amd64-netinst.iso"
+iso_url = "https://saimei.ftp.acc.umu.se/debian-cd/current/amd64/iso-cd/debian-13.4.0-amd64-netinst.iso"
+iso_type = "linux"
+answerfile = ""
+path_postinstall = ""
+file_postinstall = "postinstall.bash"
+enabled_overlays = []
+config_version = "0.0.10"
+
+[run]
+vmname = "debian13-test"
+res_cpu = 4
+res_mem = 4096
+disks = [["os-hdd0.qcow2", "256G", "hdd", "none"]]
+net_devs = [["tap-deb1", "vmbr1", "c2:9c:4a:d7:83:55"]]
+net_bridges = [["vmbr1", "10.10.123.1", "24", true, true]]
+
+[addon_answerfile]
+answerfile_enable_networking = false
+answerfile_enable_dhcp = false
+answerfile_enable_crypto = false
+answerfile_enable_lvm = true
+answerfile_confirm_partitioning = true
+answerfile_confirm_final_reboot = true
+user_root_pw = "rootpass"
+user_other_name = "umi"
+user_other_fullname = "umi"
+user_other_pw = "umipass"
+host_name = "debian13"
+host_domain = "local"
+install_disk = "/dev/vda"
+disk_recipe = "custom"
+disk_recipe_custom = [
+  [[1024], "vfat", "/boot/efi", "", "", "ESP", "gpt"],
+  [[1024], "ext4", "/boot", "", "", "BOOT", "gpt"],
+  [[4096], "linux-swap", "", "", "", "SWAP", "gpt"],
+  [[50000, 50000, 50000], "ext4", "/", "vg_test", "lv_root"],
+  # Dont format
+]
+disk_lvm_vg = "vg_test"
+net_dhcp = true
+packages_install = ["openssh-server"]
+additional_users = ["umi-admin"]
+sudo_users = ["mps", "umi-admin", "deploy"]
+deploy_users = ["mps", "deploy"]
+admin_users = ["umi-admin"]
+config_users = ["umi-admin"]
+admin_group_name = "admin"
+config_group_name = "config"
+
+[addon_postinstall]
+password_generate = false
+copy_additional_scripts = ["installer/default/finalize.bash"]
+exec_additional_scripts = [
+  "installer/default/offline_packages.bash",
+  "installer/default/hostnet_dhcp.bash",
+  "installer/default/hostnames.bash",
+  "installer/default/apt.bash",
+  "installer/default/essentials.bash",
+  "installer/default/shell.bash",
+  "installer/default/user.bash",
+  "installer/default/ssh.bash",
+  "installer/default/locale.bash",
+  "installer/default/firewall.bash",
+]
+
+[addon_user]
+user_enabled = true
+default_user_dir = "umi"
+
+[addon_grub]
+grub_theme = "anon"
+grub_icons = "light"
+sleeptime = 5
+timeout = 5
+
+[addon_ssh]
+ssh_enabled = true
+config_auth_append = "~/.ssh/id_rsa.pub"
+
+[addon_cmd]
+cmd_enabled = true
+cmds = [
+  { "name" = "cmd1", "scope" = "", "con" = "nat", "cmd" = "echo hello" },
+  { "name" = "bash", "scope" = "", "con" = "nat", "cmd" = "bash -i" },
+]
+
+[addon_cloudinit]
+ci_enabled = false
+ci_users = [
+  [
+    "ci-admin",
+    "ci-admin",
+    "$6$6t21d0KaVTJz4eXi$j7ZxCq9iMIm.xW5pieu6xq45Lo3U5xufS2PbqHkZhSqFaptgaLkTzLgDpLkddVWlM.7ihMEZPYyCv17y2VJeJ0", # adminpass
+  ],
+  [
+    "ci-user1",
+    "ci-user1",
+    "$6$cl2SfA5SSCsPde6I$qYOff9CBH2mKQcEPSs.GxA9Z7XRYH6BnaFMWczt3uBcsDcLZPAlBomM/HUapWPpYetE/ST42F0LXWopZyeqHN/", # user1pass
+  ],
+  [
+    "ci-user2",
+    "ci-user2",
+    "$6$77I5pp/fbi.Vk3xc$0YG/nDAy3ze2u4fAPI8q6W60dcwBYwV6JnOy7cln9cjmO9EuRE.Cbs6L7eOb8g/ggwYhRcDhA4NhpIVnYf7nJ.", # user2pass
+  ],
+  [
+    "ci-user3",
+    "ci-user3",
+    "$6$dSlTjbCRlLHmynPk$k6JZHKtu4imsCk5vEI9TU3W23ExPmP8Jva17ajfHVST20muWE3dLxe/A1s40LVoF..CMF/dAeDmv6Vh91tQQ80", # user3pass
+  ],
+]
+ci_writefiles = [
+  [
+    "/autostart.ps1",
+    "TEMPLATE-AUTOSTART",
+    "0777",
+    "umi:umi",
+  ],
+  [
+    "/runner123.bash",
+    "touch /ci-autorun.log",
+    "0755",
+    "umi:root",
+  ],
+]
+# ci_runcmd = ["calc.exe", "notepad.exe"]
+ci_runcmd = ["/runner123.bash"]
+ci_hostname = "cihost-123"
+ci_diskname = "cloudinit.iso"
+ci_uuid = "12345-abcde-67890-fghij"
+
+[[env]]
+"DEFAULT_HOST" = "debian13"
+"DEFAULT_DOMAIN" = "local"
+"DEFAULT_NIC_0" = "enp0s5"
+"DEFAULT_FW_POLICY_IN" = "DROP"
+"DEFAULT_FW_POLICY_OUT" = "ACCEPT"
+"DEFAULT_FW_POLICY_FWD" = "DROP"
+"DEFAULT_FW_PORTS_TCP" = "22 8080"
+"DEFAULT_FW_PORTS_UDP" = ""
