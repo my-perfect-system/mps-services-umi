@@ -113,7 +113,8 @@ merged with addon overlays (`templates/addons/*`); search paths are in
 - `requirements.txt` (requests, typing_extensions, pyyaml, randmac) is the
   runtime dependency source — `pyproject.toml` deliberately carries no
   `[project.dependencies]`; `install.sh` pip-installs requirements + the
-  editable package into `~/.venvs/umi` per user.
+  package (from a staged copy — pip builds in-tree, so the root-owned /srv
+  checkout is never written into) into `~/.venvs/umi` per user.
 - Template defaults (timezone `EU/Berlin`, keyboard `de`, subnet
   `10.10.123`, usernames/passwords) are in `common/const.py` — do not
   hard-code them elsewhere.

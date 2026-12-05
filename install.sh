@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the UMI Tools (unattend_my_iso) via mps-services-umi: OS packages
-# (best-effort per distro) + a per-user .venv with the tool installed
-# editable + its console script on PATH. Idempotent-safe.
+# (best-effort per distro) + a per-user .venv with the tool installed from a
+# staged copy + its console script on PATH. Idempotent-safe.
 #
 # Toggles (defaults mirror the odem.services.umi role):
 #   MPS_UMI_ENABLE_PACKAGES   skip OS packages when 0
@@ -46,9 +46,19 @@ else
         echo "==> Creating ${VENV_DIR} (per user ${ACTUAL_USER})"
         sudo -u "${ACTUAL_USER}" python3 -m venv "${VENV_DIR}"
         sudo -u "${ACTUAL_USER}" "${VENV_DIR}/bin/pip" install --upgrade pip >/dev/null
-        # Runtime deps (requirements.txt, incl. the randmac CLI) + editable install
+        # Runtime deps (requirements.txt, incl. the randmac CLI)
         sudo -u "${ACTUAL_USER}" "${VENV_DIR}/bin/pip" install -r "${SRC}/requirements.txt"
-        sudo -u "${ACTUAL_USER}" "${VENV_DIR}/bin/pip" install --editable "${SRC}"
+        # pip builds in-tree (writes src/*.egg-info + build/ into the source
+        # dir). The /srv checkout is root-owned and shared, so build from a
+        # user-writable staged copy — never write into the checkout itself.
+        stage="$(mktemp -d)"
+        cp -a "${SRC}/." "${stage}/"
+        rm -rf "${stage}/.git"
+        if [[ ${EUID} -eq 0 ]]; then
+            chown -R "${ACTUAL_USER}:$(id -gn "${ACTUAL_USER}")" "${stage}"
+        fi
+        sudo -u "${ACTUAL_USER}" "${VENV_DIR}/bin/pip" install "${stage}"
+        rm -rf "${stage}"
     fi
     echo "mps-services-umi venv: ${VENV_DIR} (user ${ACTUAL_USER})"
 fi

@@ -5,6 +5,7 @@
 - Repo moved: `odem/unattend-my-iso` → `my-perfect-system/mps-services-umi` (the old repo stays available during the transition months)
 - New installer set: `bootstrap.sh` (curl one-liner) + idempotent `install.sh` with `install-debian.sh` / `install-fedora.sh`
 - Versions aligned — `pyproject.toml` + `const.py` `APP_VERSION` are the packaging/runtime sources; legacy `setup.py`/`setup.cfg` dropped
+- `install.sh` builds the package from a **staged copy** (pip builds in-tree and would write `src/*.egg-info` + `build/` into the root-owned shared `/srv` checkout — permission denied for the per-user venv); the checkout is never written into
 
 ## 0.0.8
 
