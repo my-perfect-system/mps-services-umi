@@ -30,6 +30,7 @@ ${SUDO} apt-get install -y \
     ovmf \
     swtpm \
     wimtools \
-    dnsmasq
+    dnsmasq \
+    ssh-askpass
 
 echo "mps-services-umi Debian packages installed"

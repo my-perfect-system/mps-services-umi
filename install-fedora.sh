@@ -30,6 +30,7 @@ ${SUDO} dnf install -y \
     edk2-ovmf \
     swtpm \
     wimlib \
-    dnsmasq
+    dnsmasq \
+    openssh-askpass
 
 echo "mps-services-umi Fedora packages installed"
