@@ -79,15 +79,14 @@ see the Makefile. ISO/VM/network work (mounts, dnsmasq, qemu) needs sudo at
 runtime.
 
 Every privileged call goes through `sudo -A`, so sudo needs an askpass
-program. Either export it before running (the installer installs the
-package; on Fedora `ssh-askpass` is a symlink to the graphical dialog):
+program. The tool uses your `SUDO_ASKPASS` when it points to an executable,
+and otherwise falls back to the helper the installer installs
+(`/usr/libexec/openssh/ssh-askpass` on Fedora — a link to the graphical
+password dialog — or `/usr/libexec/ssh-askpass` on Debian):
 
-```bash
-export SUDO_ASKPASS=/usr/libexec/openssh/ssh-askpass   # Debian: /usr/libexec/ssh-askpass
-```
-
-or grant the user passwordless sudo for the commands the tool uses.
-Without it every privileged step fails with `sudo: no password was provided`.
+An exported `SUDO_ASKPASS` that points to a missing file is ignored, not
+obeyed. Passwordless sudo for the commands the tool uses avoids the prompt
+altogether.
 
 Gotcha: calling `unattend_my_iso` with **no arguments** does not print help.
 It injects hard-coded debug defaults (template `mps`, overlay `live`, target
