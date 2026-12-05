@@ -43,8 +43,22 @@ class UmiQemuCommands:
         return command
 
     def _create_invoke_args(self, args: TaskConfig) -> list[str]:
-        generated = ["sudo", "qemu-system-x86_64"]
+        # sudo resets the environment, which leaves QEMU without a display
+        # ("Authorization required, but no authorization protocol specified").
+        # "env" as the sudo command hands the invoking user's display through.
+        generated = ["sudo", "env", *self.display_env(), "qemu-system-x86_64"]
         return self.bashformat(args, generated)
+
+    @staticmethod
+    def display_env() -> list[str]:
+        display_vars = (
+            "DISPLAY",
+            "WAYLAND_DISPLAY",
+            "XDG_RUNTIME_DIR",
+            "XAUTHORITY",
+            "XDG_SESSION_TYPE",
+        )
+        return [f"{name}={os.environ[name]}" for name in display_vars if os.environ.get(name)]
 
     def _create_sound_args(self, args: TaskConfig) -> list[str]:
         generated = []
